@@ -1,5 +1,3 @@
-using SupportTicketSystem.Domain.Enums;
-
 namespace SupportTicketSystem.Domain.Entities
 {
     public class User : BaseEntity
@@ -9,7 +7,6 @@ namespace SupportTicketSystem.Domain.Entities
         private string _email = string.Empty;
         private string? _phoneNumber;
         private string _passwordHash = string.Empty;
-        private UserRole _role = UserRole.Customer;
 
         public User() : base(Guid.NewGuid())
         {
@@ -45,10 +42,7 @@ namespace SupportTicketSystem.Domain.Entities
             set { _passwordHash = value; }
         }
 
-        public UserRole Role
-        {
-            get { return _role; }
-            set { _role = value; }
-        }
+        // Navigation Properties
+        public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
     }
 }
