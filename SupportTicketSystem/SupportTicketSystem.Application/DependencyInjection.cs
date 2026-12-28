@@ -1,4 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
+using SupportTicketSystem.Application.Interfaces.iServices;
+using SupportTicketSystem.Application.Services;
 
 namespace SupportTicketSystem.Application
 {
@@ -6,7 +8,11 @@ namespace SupportTicketSystem.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            // Services are registered here as they are added.
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ITicketService, TicketService>();
+            services.AddScoped<ICategoryService, CategoryService>();
+
             return services;
         }
     }
